@@ -1,0 +1,118 @@
+@import "tailwindcss";
+
+@theme {
+  /* palette — sampled from the Olisha Naicker logo */
+  --color-emerald: #184e33;
+  --color-emerald-deep: #0e3421;
+  --color-emerald-dark: #092516;
+  --color-emerald-soft: #2c6b49;
+  --color-gold: #d6a33a;
+  --color-gold-bright: #e7ba55;
+  --color-gold-deep: #b3842a;
+  --color-gold-ghost: #f7ecd6;
+  --color-cream: #fef7ee;
+  --color-cream-deep: #f7ecdb;
+  --color-paper: #fffdf9;
+  --color-ink: #14261c;
+  --color-ink-soft: #4c6255;
+  --color-ink-muted: #8b9c91;
+  --color-line: #eadfce;
+  --color-line-strong: #ddceb6;
+
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-karla), system-ui, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+html, body { overflow-x: clip; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  font-family: var(--font-sans);
+  color: var(--color-ink);
+  background: var(--color-cream);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: color-mix(in srgb, var(--color-gold) 35%, transparent); }
+
+.font-display { font-family: var(--font-display); }
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.66rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+/* editorial paper grain */
+.grain { position: relative; }
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+/* thin editorial rules */
+.rule-gold {
+  background: linear-gradient(90deg, transparent, var(--color-gold) 18%, var(--color-gold) 82%, transparent);
+  height: 1px;
+}
+
+/* CTA sheen */
+.cta-sheen { position: relative; overflow: hidden; }
+.cta-sheen::after {
+  content: "";
+  position: absolute; inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.32), transparent);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-sheen:hover::after { transform: translateX(120%) skewX(-18deg); }
+@media (prefers-reduced-motion: reduce) { .cta-sheen::after { display: none; } }
+
+/* marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+/* gentle float */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt, -2deg)); }
+  50% { transform: translateY(-9px) rotate(var(--tilt, -2deg)); }
+}
+.floaty { animation: floaty 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .floaty { animation: none; } }
+
+/* gold glint sweep on cards */
+.glint { position: relative; overflow: hidden; }
+.glint::before {
+  content: "";
+  position: absolute; inset: 0;
+  transform: translateX(-130%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(214,163,58,0.16), transparent);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+.glint:hover::before { transform: translateX(130%) skewX(-20deg); }
+@media (prefers-reduced-motion: reduce) { .glint::before { display: none; } }
+
+/* spark twinkle */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.45; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.twinkle { animation: twinkle 3.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .twinkle { animation: none; } }
+
+:focus-visible {
+  outline: 2.5px solid var(--color-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
